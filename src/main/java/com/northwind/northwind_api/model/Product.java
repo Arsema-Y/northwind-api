@@ -106,9 +106,7 @@ public class Product {
         return reorderLevel;
     }
 
-   // public void setReorderLevel(short reorderLevel) {
-        this.reorderLevel = reorderLevel;
-    }
+    public void setReorderLevel(short reorderLevel) {this.reorderLevel = reorderLevel;}
 
     public boolean isDiscontinued() {
         return discontinued;
