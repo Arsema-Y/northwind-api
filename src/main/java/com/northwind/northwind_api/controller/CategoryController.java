@@ -20,11 +20,8 @@ public class CategoryController {
 
     // ----------Read----------
     @GetMapping
-    public ResponseEntity<List<Category>> getAllCategories(
-            @RequestParam(required = false)
-            String name,
-            @RequestParam(required = false)
-            String description
+    public ResponseEntity<List<Category>> getAllCategories(@RequestParam(required = false) String name,
+                                                           @RequestParam(required = false) String description
 
     ){
         List<Category> category;
@@ -54,9 +51,8 @@ public class CategoryController {
     }
     // ----------Update----------
     @PutMapping("/{id}")
-    public ResponseEntity<Category> updateCategory(
-            @PathVariable int id,
-            @RequestBody Category category) {
+    public ResponseEntity<Category> updateCategory(@PathVariable int id,
+                                                   @RequestBody Category category) {
 
         Category updated = categoryService.updateCategory(id, category);
         return ResponseEntity.ok(updated);

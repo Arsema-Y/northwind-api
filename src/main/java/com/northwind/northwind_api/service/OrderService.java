@@ -1,5 +1,6 @@
 package com.northwind.northwind_api.service;
 
+import com.northwind.northwind_api.model.Customer;
 import com.northwind.northwind_api.model.Order;
 import com.northwind.northwind_api.repository.OrderRepository;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class OrderService {
 
     // ----------READ----------
     public List<Order> getAllOrders(){
-        return orderRepository.findAll();
+        return orderRepository.findAllWithCustomer();
     }
 
     public Order getOrderById(int id){
@@ -26,7 +27,7 @@ public class OrderService {
     }
 
     public List<Order> getOrdersByCustomerId(String id){
-        return orderRepository.findByCustomerIdContainsIgnoreCase(id);
+        return orderRepository.findByCustomer_CustomerIdContainsIgnoreCase(id);
     }
 
     public List<Order> getOrdersByEmployeeId(int id){

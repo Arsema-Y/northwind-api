@@ -1,5 +1,6 @@
 package com.northwind.northwind_api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
@@ -11,17 +12,22 @@ public class Order {
     @Column(name = "OrderId")
     private int orderId;
 
-    @Column(name = "CustomerId")
-    private String customerId;
+  //  @Column(name = "CustomerId")
+ //   private String customerId; // foreign key = unupdatable
 
     @Column(name = "EmployeeId")
-    private int employeeId;
+    private int employeeId; //foreign kew = unupdatable
 
     @Column(name = "ShipCountry")
     private String shipCountry;
 
     @Column(name = "ShipName")
     private String shipName;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CustomerId")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) // <--  this tells Json to skip over Hibernate's internal system details.
+    private Customer customer;
 
     // ==========Get/Set===============================
     public int getOrderId() {
@@ -32,13 +38,13 @@ public class Order {
         this.orderId = orderId;
     }
 
-    public String getCustomerId() {
-        return customerId;
-    }
-
-    public void setCustomerId(String customerId) {
-        this.customerId = customerId;
-    }
+//    public String getCustomer() {
+//        return customerId;
+//    }
+//
+//    public void setCustomer(String customerId) {
+//        this.customerId = customerId;
+//    }
 
     public int getEmployeeId() {
         return employeeId;
@@ -62,5 +68,13 @@ public class Order {
 
     public void setShipName(String shipName) {
         this.shipName = shipName;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 }

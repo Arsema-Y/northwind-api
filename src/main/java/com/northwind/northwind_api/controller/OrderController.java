@@ -20,14 +20,11 @@ public class OrderController {
 
     // ----------Read----------
     @GetMapping
-    public ResponseEntity<List<Order>> getAllOrders(
-            @RequestParam(required = false)
-            String customerId,
-            @RequestParam(required = false)
-            Integer employeeId){
+    public ResponseEntity<List<Order>> getAllOrders(@RequestParam(required = false) String customerId,
+                                                    @RequestParam(required = false) Integer employeeId){
 
         List<Order> order;
-        if(customerId != null){
+        if(customerId != null && !customerId.trim().isEmpty()){
             order = orderService.getOrdersByCustomerId(customerId);
         }else if(employeeId != null){
             order = orderService.getOrdersByEmployeeId(employeeId);
@@ -38,12 +35,19 @@ public class OrderController {
         return ResponseEntity.ok(order);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Order> getOrderById(@PathVariable int id) {
+
+        Order order = orderService.getOrderById(id);
+        return ResponseEntity.ok(order);
+    }
+
     // ----------Create----------
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody Order order){
         Order created = orderService.createOrder(order);
         
-        return ResponseEntity.ok(order);
+        return ResponseEntity.ok(created);
     }
 
     // ----------Update----------
