@@ -17,7 +17,8 @@ public class Category {
     @Column(name = "Description")
     private String description;
 
-// ==========Get/Set========
+// ==========Get/Set===============================
+
     public int getCategoryId() {
         return categoryId;
     }
@@ -42,13 +43,4 @@ public class Category {
         this.description = description;
     }
 }
-//
-//CategoryID
-//       int AI PK
-// CategoryName
-//        varchar(15)
-//Description
-//        mediumtext
-//Picture
-//        longblob
 

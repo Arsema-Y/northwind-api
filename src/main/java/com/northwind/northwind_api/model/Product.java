@@ -38,6 +38,12 @@ public class Product {
     @Column(name = "Discontinued")
     private boolean discontinued;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CategoryID", insertable = false, updatable = false)
+    private Category category;
+
+    // ==========Get/Set===============================
+
     public int getProductId() {
         return productId;
     }
@@ -116,4 +122,7 @@ public class Product {
         this.discontinued = discontinued;
     }
 
+    public Category getCategory() { return category;}
+
+    public void setCategory(Category category) { this.category = category;}
 }
