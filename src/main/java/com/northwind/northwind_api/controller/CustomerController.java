@@ -21,24 +21,19 @@ public class CustomerController {
 
     // ----------READ----------
     @GetMapping
-    public ResponseEntity<List<Customer>> getAllCustomers() {
+    public ResponseEntity<List<Customer>> getAllCustomers(@RequestParam(required = false) String customerId,
+                                                          @RequestParam(required = false) String contactName) {
 
-        return ResponseEntity.ok(customerService.getAllCustomers());
+        List<Customer> customer;
+        if (customerId != null) {
+            customer = customerService.getCustomerById(customerId);
+        } else if (contactName != null) {
+            customer = customerService.getCustomerByName(contactName);
+        } else {
+            customer = customerService.getAllCustomers();
+        }
+        return ResponseEntity.ok(customer);
     }
-
-    @GetMapping("/{customerId}")
-    public ResponseEntity<List<Customer>> getCustomerById(@PathVariable String customerId) {
-
-        return ResponseEntity.ok(customerService.getCustomerById(customerId));
-    }
-
-
-    @GetMapping("contactName/{name}")
-    public ResponseEntity<List<Customer>> getCustomersByCustomerName(@PathVariable String name) {
-
-        return ResponseEntity.ok(customerService.getCustomerByName(name));
-    }
-
 
     // ----------Create----------
     @PostMapping
