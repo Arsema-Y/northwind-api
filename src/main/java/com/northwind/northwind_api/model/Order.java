@@ -23,7 +23,7 @@ public class Order {
     @Column(name = "ShipName")
     private String shipName;
 
-//--------get/set-------
+    // ==========Get/Set===============================
     public int getOrderId() {
         return orderId;
     }
